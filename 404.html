@@ -54,6 +54,29 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Mata o service worker antigo da previa e o cache dele. Apagar
+    // cookies nao apaga service worker, e era ele que segurava a versao
+    // velha no navegador. Se havia um controlando a pagina, recarrega
+    // uma unica vez ja sem ele, com endereco novo para furar o cache.
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var tinhaControlador = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }).then(function () {
+        if (!window.caches) return;
+        return caches.keys().then(function (chaves) {
+          return Promise.all(chaves.map(function (c) { return caches.delete(c); }));
+        });
+      }).then(function () {
+        if (tinhaControlador && !sessionStorage.getItem('vacatio-sw-limpo')) {
+          sessionStorage.setItem('vacatio-sw-limpo', '1');
+          location.replace(location.pathname + '?atualizado=' + Date.now());
+        }
+      }).catch(function () {});
+    })();
+  </script>
+  <script src="flutter_bootstrap.js?v=20261217-sem-sw" async></script>
 </body>
 </html>
