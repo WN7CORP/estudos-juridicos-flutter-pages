@@ -1,11 +1,11 @@
 {
-  "name": "Estudos Jurídicos Flutter",
+  "name": "Estudos Jurídicos",
   "short_name": "Estudos Jurídicos",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#0C0F12",
+  "background_color": "#000000",
   "theme_color": "#E61942",
-  "description": "Estudos Jurídicos em Flutter.",
+  "description": "Estudos Jurídicos, uso profissional.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
