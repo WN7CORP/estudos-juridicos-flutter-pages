@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#0C0F12",
   "theme_color": "#E61942",
-  "description": "Prévia web do Vacatio em Flutter.",
+  "description": "Estudos Jurídicos em Flutter.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
